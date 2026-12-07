@@ -263,6 +263,11 @@ section{position:relative;padding:clamp(110px,13vw,190px) var(--pad) clamp(90px,
 
 .looks{margin-top:34px;border-top:1px solid var(--line)}
 .look{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.look.has-mo{grid-template-columns:110px 220px 1fr}
+.look:not(.has-mo) .look-imgs{grid-column:2/-1}
+.look-mo{cursor:zoom-in}
+.look-mo .ph{aspect-ratio:2/3;background:var(--white)}
+.look-mo .ph img{object-position:50% 30%}
 .look-h{display:flex;flex-direction:column;gap:4px;padding-top:4px}
 .look-h .mono-label{color:var(--leaf)}
 .look-h b{font-size:18px;font-weight:600;letter-spacing:-.02em}
@@ -313,7 +318,9 @@ section{position:relative;padding:clamp(110px,13vw,190px) var(--pad) clamp(90px,
   .tl li{grid-template-columns:1fr;gap:4px}
   .gal{--cols:2}.gal.many{--cols:2}.gal.wide{--cols:1}
   .blk .tx li{grid-template-columns:1fr;gap:2px}
-  .look{grid-template-columns:1fr;gap:10px}
+  .look,.look.has-mo{grid-template-columns:1fr;gap:10px}
+  .look:not(.has-mo) .look-imgs{grid-column:auto}
+  .look-mo{max-width:62%}
   .look-h{flex-direction:row;align-items:baseline;gap:10px}
   .look-imgs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
   .look-imgs .ph{height:170px}
@@ -778,8 +785,8 @@ const P = [
        ja:['2月から7月まで、毎月メインルックを展開しました。各月ごとにデザインスケッチとあわせて品番・価格・サイズ・カラー・生産数量まで記載した詳細な商品企画表（MDシート）を作成し、実際の生産・販売を考慮した企画力を養いました。','11 Looks · 6か月（2月〜7月）· 1人あたり2〜3セット制作。シーズン最後のルックは、バラのコサージュを付けたホワイトワンピースで“rose garden”を締めくくりました。','完成したコレクションは校内展示作品に選ばれ、学校で展示されました。']},
   },
    {k:'Looks', h:{ko:'Design & Product — 11 Looks',en:'Design & Product — 11 Looks',ja:'Design & Product — 11 Looks'},
-    p:{ko:['룩마다 디자인화(왼쪽)와 실제로 제작한 아이템(오른쪽)을 함께 정리했습니다. 이미지를 누르면 크게 볼 수 있습니다.'],en:['Each look pairs the design illustration (left) with the pieces actually made (right). Click any image to enlarge.'],ja:['各ルックのデザイン画（左）と実際に制作したアイテム（右）をまとめました。画像をクリックすると拡大表示されます。']},
-    looks:[{m:2,i:['mi-l01-s','mi-l01-1','mi-l01-2','mi-l01-3','mi-l01-4']},{m:3,i:['mi-l02-s','mi-l02-1','mi-l02-2','mi-l02-3']},{m:3,i:['mi-l03-s','mi-l03-1','mi-l03-2','mi-l03-3','mi-l03-4']},{m:3,i:['mi-l04-s','mi-l04-1','mi-l04-2']},{m:4,i:['mi-l05-s','mi-l05-1','mi-l05-2','mi-l05-3','mi-l05-4']},{m:4,i:['mi-l06-s','mi-l06-1','mi-l06-2','mi-l06-3','mi-l06-4']},{m:4,i:['mi-l07-s','mi-l07-1','mi-l07-2','mi-l07-3','mi-l07-4']},{m:5,i:['mi-l08-s','mi-l08-1','mi-l08-2','mi-l08-3']},{m:6,i:['mi-l09-s','mi-l09-1','mi-l09-2','mi-l09-3','mi-l09-4','mi-l09-5']},{m:6,i:['mi-l10-s','mi-l10-1','mi-l10-2','mi-l10-3','mi-l10-4']},{m:7,i:['mi-l11-s','mi-l11-1','mi-l11-2']}]},
+    p:{ko:['룩마다 착용 컷과 디자인화, 실제로 제작한 아이템을 함께 정리했습니다. 이미지를 누르면 크게 볼 수 있습니다.'],en:['Each look shows the styled shot, the design illustration and the pieces actually made. Click any image to enlarge.'],ja:['各ルックの着用イメージ、デザイン画、実際に制作したアイテムをまとめました。画像をクリックすると拡大表示されます。']},
+    looks:[{m:2,mo:'mi-l01-m',i:['mi-l01-s','mi-l01-1','mi-l01-2','mi-l01-3','mi-l01-4']},{m:3,mo:'mi-l02-m',i:['mi-l02-s','mi-l02-1','mi-l02-2','mi-l02-3']},{m:3,mo:'mi-l03-m',i:['mi-l03-s','mi-l03-1','mi-l03-2','mi-l03-3','mi-l03-4']},{m:3,i:['mi-l04-s','mi-l04-1','mi-l04-2']},{m:4,mo:'mi-l05-m',i:['mi-l05-s','mi-l05-1','mi-l05-2','mi-l05-3','mi-l05-4']},{m:4,mo:'mi-l06-m',i:['mi-l06-s','mi-l06-1','mi-l06-2','mi-l06-3','mi-l06-4']},{m:4,mo:'mi-l07-m',i:['mi-l07-s','mi-l07-1','mi-l07-2','mi-l07-3','mi-l07-4']},{m:5,mo:'mi-l08-m',i:['mi-l08-s','mi-l08-1','mi-l08-2','mi-l08-3']},{m:6,mo:'mi-l09-m',i:['mi-l09-s','mi-l09-1','mi-l09-2','mi-l09-3','mi-l09-4','mi-l09-5']},{m:6,mo:'mi-l10-m',i:['mi-l10-s','mi-l10-1','mi-l10-2','mi-l10-3','mi-l10-4']},{m:7,mo:'mi-l11-m',i:['mi-l11-s','mi-l11-1','mi-l11-2']}]},
   ]},
 { id:'archive', no:'06', acc:'#dde9dc', bg:'#f5f7f2', cover:'bf-front', thumbs:['bf-front','ar-main','bf-burn'],
   title:'<em>Archive</em>', period:'2024 — 2025',
@@ -887,7 +894,7 @@ function renderCase(i,keepScroll){
     if(b.price) tx+=`<table class="price">${b.price.map(([k,v])=>`<tr><td>${esc(T(PRICE[k]))}</td><td>¥${v}</td></tr>`).join('')}</table>`;
     let g=b.g?`<div class="gal ${b.cls||''}">${b.g.map(fig).join('')}</div>`:'';
     if(b.looks){ const MO={ko:m=>m+'월',en:m=>['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m],ja:m=>m+'月'};
-      g+=`<div class="looks">${b.looks.map((l,li)=>`<div class="look"><div class="look-h"><span class="mono-label">${MO[lang](l.m)}</span><b>Look ${li+1}</b></div><div class="look-imgs">${l.i.map((n,ni)=>{const k=lbList.push({s:src(n),c:`Look ${li+1} — ${ni?'#'+ni:(lang==='en'?'Illustration':lang==='ja'?'デザイン画':'디자인화')}`})-1;return `<figure data-k="${k}" class="${ni?'':'skt'}"><div class="ph"><img src="${src(n)}" alt="Look ${li+1}" loading="lazy"></div></figure>`}).join('')}</div></div>`).join('')}</div>`; }
+      g+=`<div class="looks">${b.looks.map((l,li)=>`<div class="look${l.mo?' has-mo':''}"><div class="look-h"><span class="mono-label">${MO[lang](l.m)}</span><b>Look ${li+1}</b></div>${l.mo?(()=>{const k=lbList.push({s:src(l.mo),c:`Look ${li+1} — ${lang==='en'?'Styling':lang==='ja'?'着用イメージ':'착용 컷'}`})-1;return `<figure class="look-mo" data-k="${k}"><div class="ph"><img src="${src(l.mo)}" alt="Look ${li+1} styling" loading="lazy"></div></figure>`})():''}<div class="look-imgs">${l.i.map((n,ni)=>{const k=lbList.push({s:src(n),c:`Look ${li+1} — ${ni?'#'+ni:(lang==='en'?'Illustration':lang==='ja'?'デザイン画':'디자인화')}`})-1;return `<figure data-k="${k}" class="${ni?'':'skt'}"><div class="ph"><img src="${src(n)}" alt="Look ${li+1}" loading="lazy"></div></figure>`}).join('')}</div></div>`).join('')}</div>`; }
     return `<div class="blk"><h3><small class="mono-label">${String(bi+1).padStart(2,'0')} — ${b.k}</small>${esc(T(b.h))}</h3><div><div class="tx">${tx}</div>${g}</div></div>`;
   }).join('');
   CIN.innerHTML=`
