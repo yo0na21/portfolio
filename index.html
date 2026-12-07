@@ -108,6 +108,16 @@ section{position:relative;padding:clamp(110px,13vw,190px) var(--pad) clamp(90px,
 .info dt,.info dd{padding:13px 0;border-bottom:1px solid var(--line)}
 .info dt{color:var(--g2)}
 .info dd a{color:var(--forest);border-bottom:1px solid var(--sage)}
+.about-top{display:grid;grid-template-columns:minmax(260px,.78fr) 1.6fr;gap:clamp(40px,7vw,130px);align-items:start}
+.profile{position:relative;isolation:isolate;margin:0 24px 24px 0}
+.profile::before{content:"";position:absolute;inset:24px -24px 46px 24px;background:var(--mint);z-index:-1}
+.profile .ph{aspect-ratio:4/5;background:var(--white)}
+.profile .ph img{object-position:50% 20%}
+.profile figcaption{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.profile .pf-name{font-size:16px;font-weight:600;letter-spacing:-.02em}
+.profile .mono-label{color:var(--leaf)}
+.about-top .statement{margin-top:6px}
+.caps{margin-top:clamp(70px,8vw,120px);grid-template-columns:repeat(4,1fr)!important}
 .caps{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
 .cap{padding:30px 26px 32px;background:var(--white)}
 .cap .mono-label{color:var(--leaf)}
@@ -247,6 +257,7 @@ section{position:relative;padding:clamp(110px,13vw,190px) var(--pad) clamp(90px,
   .figs{grid-template-columns:1fr 1fr}
   .skills{grid-template-columns:1fr 1fr}
   .bar .links{gap:22px}
+  .caps{grid-template-columns:1fr 1fr!important}
 }
 @media (max-width:820px){
   body{font-size:14.5px}
@@ -264,7 +275,9 @@ section{position:relative;padding:clamp(110px,13vw,190px) var(--pad) clamp(90px,
   .wrow .thumb{display:block;grid-row:1/3;grid-column:3;width:70px;aspect-ratio:4/5}
   .wrow:hover{padding-left:6px}
   .peek{display:none}
-  .caps{grid-template-columns:1fr}
+  .caps{grid-template-columns:1fr!important}
+  .about-top{grid-template-columns:1fr}
+  .profile{max-width:340px}
   .tl li{grid-template-columns:1fr;gap:4px}
   .gal{--cols:2}.gal.many{--cols:2}.gal.wide{--cols:1}
   .blk .tx li{grid-template-columns:1fr;gap:2px}
@@ -329,7 +342,11 @@ section{position:relative;padding:clamp(110px,13vw,190px) var(--pad) clamp(90px,
 <!-- 02 ABOUT -->
 <section id="about" data-n="02" data-k="nav.about">
   <div class="tag mono-label"><span data-i18n="nav.about"></span></div>
-  <div class="about-grid">
+  <div class="about-top">
+    <figure class="profile rv">
+      <div class="ph"><img src="img/profile.jpg" alt="Hong Yoona"></div>
+      <figcaption><span class="pf-name" data-i18n="about.name"></span><span class="mono-label">Fashion Designer</span></figcaption>
+    </figure>
     <div class="rv">
       <p class="statement" data-i18n-html="about.statement"></p>
       <dl class="info">
@@ -340,18 +357,12 @@ section{position:relative;padding:clamp(110px,13vw,190px) var(--pad) clamp(90px,
         <dt class="mono-label">Instagram</dt><dd><a href="https://www.instagram.com/i.amyoona/" target="_blank" rel="noopener">@i.amyoona</a></dd>
       </dl>
     </div>
-    <div class="rv">
-      <div class="caps">
-        <div class="cap"><span class="mono-label">01 · Planning</span><h3 data-i18n-html="cap.1.t"></h3><ul data-i18n-list="cap.1.l"></ul></div>
-        <div class="cap"><span class="mono-label">02 · Design</span><h3 data-i18n-html="cap.2.t"></h3><ul data-i18n-list="cap.2.l"></ul></div>
-        <div class="cap"><span class="mono-label">03 · Making</span><h3 data-i18n-html="cap.3.t"></h3><ul data-i18n-list="cap.3.l"></ul></div>
-        <div class="cap"><span class="mono-label">04 · Recognition</span><h3 data-i18n-html="cap.4.t"></h3><ul data-i18n-list="cap.4.l"></ul></div>
-      </div>
-      <div class="portrait">
-        <figure class="ph"><img src="img/bf-burn.jpg" alt="Burning process" loading="lazy"></figure>
-        <figure class="ph"><img src="img/rk-process2.jpg" alt="Denim deconstruction" loading="lazy"></figure>
-      </div>
-    </div>
+  </div>
+  <div class="caps rv">
+    <div class="cap"><span class="mono-label">01 · Planning</span><h3 data-i18n-html="cap.1.t"></h3><ul data-i18n-list="cap.1.l"></ul></div>
+    <div class="cap"><span class="mono-label">02 · Design</span><h3 data-i18n-html="cap.2.t"></h3><ul data-i18n-list="cap.2.l"></ul></div>
+    <div class="cap"><span class="mono-label">03 · Making</span><h3 data-i18n-html="cap.3.t"></h3><ul data-i18n-list="cap.3.l"></ul></div>
+    <div class="cap"><span class="mono-label">04 · Recognition</span><h3 data-i18n-html="cap.4.t"></h3><ul data-i18n-list="cap.4.l"></ul></div>
   </div>
 </section>
 
@@ -440,6 +451,7 @@ ko:{
  'hero.copy':'데님을 해체하고, 원단을 태우고, 다시 이어 붙이며 옷의 새로운 표정을 찾는 디자이너입니다.',
  'hero.status':'졸업작품 SIDE B 진행 중',
  'about.statement':'정형화된 아름다움보다 <mark>불완전함이 만드는 긴장감</mark>에 끌립니다. 누군가 입었던 데님을 뜯고, 원단의 끝을 태우고, 다시 이어 붙여 옷이 가진 <mark>두 번째 얼굴</mark>을 찾습니다.',
+ 'about.name':'홍윤아',
  'about.k.school':'소속','about.v.school':'문화복장학원(文化服装学院) · 일본 유학',
  'about.k.major':'전공','about.v.major':'패션기술과 → 2학년부터 IMD과',
  'about.k.grad':'졸업작품','about.v.grad':'SIDE B (2026.09 – 2027.02, 진행 중)',
@@ -470,6 +482,7 @@ en:{
  'hero.copy':'A designer who takes denim apart, burns fabric, and stitches it back together to find a new expression in clothing.',
  'hero.status':'Graduation collection SIDE B in progress',
  'about.statement':'I’m drawn less to polished beauty than to <mark>the tension imperfection creates</mark>. I unpick denim someone has already worn, burn the edges of cloth and join it back together, looking for the <mark>second face</mark> a garment can have.',
+ 'about.name':'Hong Yoona',
  'about.k.school':'School','about.v.school':'Bunka Fashion College, Tokyo · studying in Japan',
  'about.k.major':'Major','about.v.major':'IMD Course (from 2nd year)',
  'about.k.grad':'Graduation','about.v.grad':'SIDE B (2026.09 – 2027.02, in progress)',
@@ -500,6 +513,7 @@ ja:{
  'hero.copy':'デニムを解体し、生地を焼き、もう一度つなぎ合わせながら、服の新しい表情を探すデザイナーです。',
  'hero.status':'卒業制作 SIDE B 進行中',
  'about.statement':'整った美しさよりも、<mark>不完全さが生む緊張感</mark>に惹かれます。誰かが着ていたデニムをほどき、布の端を焼き、もう一度つなぎ合わせて、服が持つ<mark>もうひとつの顔</mark>を探しています。',
+ 'about.name':'ホン・ユナ',
  'about.k.school':'所属','about.v.school':'文化服装学院（東京）· 日本留学',
  'about.k.major':'専攻','about.v.major':'2年次よりIMD科',
  'about.k.grad':'卒業制作','about.v.grad':'SIDE B（2026.09 – 2027.02、進行中）',
